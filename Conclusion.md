@@ -1,7 +1,9 @@
 # Conclusion
 
-The Student Exam Scheduling System provides an integrated solution for generating conflict-free university exam schedules.
+The proposed Student Exam Scheduling System provides an integrated solution for the
+generation of conflict-free university examination schedules.
 
-It combines object-oriented structures with modular constraints to support correct exam session creation, capacity-aware student placement, and automatic conflict detection.
+It embodies object-oriented structures combined with modular constraint handling.
 
-The architecture emphasizes maintainability and supports future extensions such as additional constraints, database integration, or more advanced optimization methods. The system aims to streamline administrative workflows and reduce human error through reliable automated scheduling.
+The system will remain reliable, scalable, and efficient in preparation for exam periods if
+the design specifications and modular principles set out in this document are followed.
