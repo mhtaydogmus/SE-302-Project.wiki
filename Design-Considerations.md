@@ -1,17 +1,37 @@
 # Design Considerations
 
-## User Interface
-The interface is designed to be clear and easy for administrators. It supports uploading/entering data, setting rooms and time slots, generating schedules, and viewing exam sessions, conflicts, and assignments. It also provides feedback for missing requirements or incorrect data.
+This section explains the main ideas and decisions used while designing the Student
+Exam Scheduling System. The purpose is to show why certain design choices were made
+and how we planned for system needs such as reliability, scalability, and easy
+maintenance.
 
-## Error Handling
-The system validates data during import (e.g., incorrect CSV, missing links such as unknown student IDs). During scheduling, it reports issues such as insufficient room capacity or unavoidable conflicts. All violations are collected and returned using `Schedule.validate()`.
+Even though the main focus of the project is the scheduling engine and the data
+structures, the user interface must be easy to understand and use. The system includes a
+simple interface for administrators, where they can upload data, set rooms and time slots,
+and generate the schedule. Navigation should be clear, and the interface should show
+results such as exam sessions, conflicts, and room assignments in an organized way.
 
-## Performance
-- Exams are sorted by number of students so large courses are placed first.
-- Data access is optimized through object links (e.g., Student → ExamSession).
-- Constraints are checked step-by-step during construction.
+Error handling is very important in scheduling systems because wrong data or impossible
+rules can happen often. The system checks data carefully at every stage of the scheduling
+process. The system collects all rule violations and returns them using the
+Schedule.validate() method.
 
-## Design Decisions and Rationale
-- **Object-Oriented Entity Model:** Clear separation of entities like Student, Course, Exam, Room, TimeSlot with Scheduler/Constraint logic for modularity.
-- **Modular Constraint Architecture:** Constraints inherit from an abstract base class so new rules can be added easily.
-- **Scheduling Algorithm:** A simple, fast algorithm was chosen to balance speed and schedule quality.
+The Student Exam Scheduling System must create schedules quickly, even when there is
+a lot of data. A scheduling method that sorts exams by the number of students, so the
+biggest courses are placed first. Checking rules step-by-step while creating each exam
+session instead of waiting until the end.
+
+The system uses an object-oriented design with main entities such as Student, Course,
+Exam, Room, and TimeSlot, along with management classes like Scheduler and
+Constraint classes. Constraints like NoOverlapConstraint and MaxExamsPerDayConstraint
+inherit from a single abstract base class. Basic and clear algorithm was selected instead of
+more complex methods.
+
+Students cannot have exams at the same time. Students cannot take more exams per day
+than the allowed limit. Room capacity must not be exceeded. The system works as a
+standalone application without an external database.
+
+The system checks constraints continuously while creating the schedule. If a rule is
+broken, the system shows clear error messages. The system is easy to maintain because
+data entities and scheduling logic are clearly separated and the constraint system makes it
+simple to add new rules.
