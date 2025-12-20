@@ -61,6 +61,7 @@ ID,FirstName,LastName,Email
 1008,Elif,Arslan,elif.arslan@ieu.edu.tr
 1009,Can,Koç,can.koc@ieu.edu.tr
 1010,Deniz,Yıldız,deniz.yildiz@ieu.edu.tr
+```
 
 ### courses.csv Example
 You can copy the content below and save it as `courses.csv`.
@@ -72,6 +73,7 @@ ID,Code,Name,Credits
 503,SE302,Software Engineering,4
 504,ENG101,Academic English,3
 505,PHYS101,Physics I,4
+```
 
 ### rooms.csv Example
 You can copy the content below and save it as `rooms.csv`.
@@ -82,6 +84,7 @@ ID,Name,Capacity
 102,Amfi B,80
 103,Sınıf C101,50
 104,Lab 201,30
+```
 
 ### timeslots.csv Example
 You can copy the content below and save it as `timeslots.csv`.
@@ -93,6 +96,7 @@ Date,StartTime,EndTime
 2025-12-21,09:00,11:00
 2025-12-21,13:00,15:00
 2025-12-22,09:00,11:00
+```
 
 ### exams.csv Example
 You can copy the content below and save it as `exams.csv`.
@@ -104,6 +108,7 @@ ID,CourseID,Name,Duration
 3,503,SE302 Final Exam,150
 4,504,ENG101 Final Exam,90
 5,505,PHYS101 Final Exam,120
+```
 
 Enrollments (Attendance)
 Enrollments are created via the Enrollment Management tab.
