@@ -9,6 +9,8 @@ Go to **File → Import** and load your data from CSV files in the following ord
 - **Rooms** (required for scheduling)
 - **Time Slots** (optional – the system can work without them, but providing them gives better control)
 - **Exams** (required to generate the schedule)
+- **Attendance** (required to link students to courses)
+
 
 Use **File → Re-Import** to quickly reload the same files after modifications.  
 Use **File → Clear All Data** if you want to start from scratch.
@@ -98,29 +100,48 @@ Date,StartTime,EndTime
 2025-12-22,09:00,11:00
 ```
 
+### attendance.csv Example
+You can copy the content below and save it as `attendance.csv`.
+
+```csv
+StudentID,CourseID
+1001,501
+1001,502
+1002,501
+1002,503
+1003,502
+1003,504
+1004,503
+1004,505
+1005,501
+1005,504
+
+```
+
 ### exams.csv Example
 You can copy the content below and save it as `exams.csv`.
 
 ```csv
-ID,CourseID,Name,Duration
-1,501,CS101 Final Exam,120
-2,502,MATH101 Final Exam,120
-3,503,SE302 Final Exam,150
-4,504,ENG101 Final Exam,90
-5,505,PHYS101 Final Exam,120
+ID,CourseID,ExamType,DurationMinutes
+1,501,Final Exam,120
+2,502,Final Exam,120
+3,503,Final Exam,150
+4,504,Final Exam,90
+5,505,Final Exam,120
+
 ```
 
 Enrollments (Attendance)
-Enrollments are created via the Enrollment Management tab.
-CSV import for enrollments is not supported directly, but you can manually link students to courses in the UI.
+Import via File → Import → Import Attendance (CSV).
+You can also manually link students to courses via the Enrollment Management tab.
 Required fields: studentId and (courseId or courseCode).
-Tips for Successful Scheduling
 
 Only IDs and numeric values are strictly required – names and other fields are optional.
 Provide as many time slots as possible to increase scheduling success.
 Start with Max Exams/Day = 2; increase to 3 or 4 only if needed.
 Large classes are automatically split across multiple rooms/sessions when necessary.
 If scheduling fails, follow the diagnostic suggestions (add more rooms, time slots, or relax the max exams/day constraint).
+Headers are case-insensitive and accept aliases (e.g., student_id, std_id, studentId).
 
 Enjoy using the Exam Scheduling System!
 If you encounter any issues, check the console output for detailed logs.
